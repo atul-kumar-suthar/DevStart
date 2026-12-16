@@ -1,0 +1,30 @@
+{
+  "name": "devstart",
+  "version": "1.0.0",
+  "description": "One-click developer workspace launcher with smart task continuity and session recovery.",
+  "license": "ISC",
+  "author": "atul kumar suthar",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "predev": "tsc -p tsconfig.electron.json",
+    "dev": "concurrently -k \"vite\" \"npm:electron:dev\"",
+    "electron:dev": "wait-on tcp:5173 && electron .",
+    "build": "tsc -p tsconfig.json && tsc -p tsconfig.node.json && tsc -p tsconfig.electron.json && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "electron": "^45.7.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "wait-on": "^9.5.1"
+  }
+}
